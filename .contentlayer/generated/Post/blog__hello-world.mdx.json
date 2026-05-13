@@ -1,0 +1,27 @@
+{
+  "slug": "hello-world",
+  "title": "Hello World — 我的第一个博客文章",
+  "summary": "这是博客的第一篇文章，介绍一下这个站点的定位和未来的写作计划。",
+  "date": "2026-05-01T00:00:00.000Z",
+  "tags": [
+    "公告",
+    "杂谈"
+  ],
+  "published": true,
+  "featured": true,
+  "attachment_currency": "CNY",
+  "body": {
+    "raw": "\n## 关于这个博客\n\n这个站点是我作为独立开发者的个人博客。我会在这里分享：\n\n- 技术实践和开发经验\n- 独立开发的思考和感悟\n- 我开发的工具和产品\n\n## 技术栈\n\n本站使用 Next.js + Contentlayer 构建，所有内容以 MDX 文件管理。\n",
+    "code": "var Component=(()=>{var a=Object.create;var o=Object.defineProperty;var m=Object.getOwnPropertyDescriptor;var x=Object.getOwnPropertyNames;var p=Object.getPrototypeOf,_=Object.prototype.hasOwnProperty;var f=(e,n)=>()=>(n||e((n={exports:{}}).exports,n),n.exports),j=(e,n)=>{for(var r in n)o(e,r,{get:n[r],enumerable:!0})},c=(e,n,r,i)=>{if(n&&typeof n==\"object\"||typeof n==\"function\")for(let l of x(n))!_.call(e,l)&&l!==r&&o(e,l,{get:()=>n[l],enumerable:!(i=m(n,l))||i.enumerable});return e};var g=(e,n,r)=>(r=e!=null?a(p(e)):{},c(n||!e||!e.__esModule?o(r,\"default\",{value:e,enumerable:!0}):r,e)),M=e=>c(o({},\"__esModule\",{value:!0}),e);var d=f((X,s)=>{s.exports=_jsx_runtime});var C={};j(C,{default:()=>u,frontmatter:()=>y});var t=g(d()),y={slug:\"hello-world\",title:\"Hello World \\u2014 \\u6211\\u7684\\u7B2C\\u4E00\\u4E2A\\u535A\\u5BA2\\u6587\\u7AE0\",summary:\"\\u8FD9\\u662F\\u535A\\u5BA2\\u7684\\u7B2C\\u4E00\\u7BC7\\u6587\\u7AE0\\uFF0C\\u4ECB\\u7ECD\\u4E00\\u4E0B\\u8FD9\\u4E2A\\u7AD9\\u70B9\\u7684\\u5B9A\\u4F4D\\u548C\\u672A\\u6765\\u7684\\u5199\\u4F5C\\u8BA1\\u5212\\u3002\",date:\"2026-05-01\",tags:[\"\\u516C\\u544A\",\"\\u6742\\u8C08\"],published:!0,featured:!0};function h(e){let n={h2:\"h2\",li:\"li\",p:\"p\",ul:\"ul\",...e.components};return(0,t.jsxs)(t.Fragment,{children:[(0,t.jsx)(n.h2,{children:\"\\u5173\\u4E8E\\u8FD9\\u4E2A\\u535A\\u5BA2\"}),`\n`,(0,t.jsx)(n.p,{children:\"\\u8FD9\\u4E2A\\u7AD9\\u70B9\\u662F\\u6211\\u4F5C\\u4E3A\\u72EC\\u7ACB\\u5F00\\u53D1\\u8005\\u7684\\u4E2A\\u4EBA\\u535A\\u5BA2\\u3002\\u6211\\u4F1A\\u5728\\u8FD9\\u91CC\\u5206\\u4EAB\\uFF1A\"}),`\n`,(0,t.jsxs)(n.ul,{children:[`\n`,(0,t.jsx)(n.li,{children:\"\\u6280\\u672F\\u5B9E\\u8DF5\\u548C\\u5F00\\u53D1\\u7ECF\\u9A8C\"}),`\n`,(0,t.jsx)(n.li,{children:\"\\u72EC\\u7ACB\\u5F00\\u53D1\\u7684\\u601D\\u8003\\u548C\\u611F\\u609F\"}),`\n`,(0,t.jsx)(n.li,{children:\"\\u6211\\u5F00\\u53D1\\u7684\\u5DE5\\u5177\\u548C\\u4EA7\\u54C1\"}),`\n`]}),`\n`,(0,t.jsx)(n.h2,{children:\"\\u6280\\u672F\\u6808\"}),`\n`,(0,t.jsx)(n.p,{children:\"\\u672C\\u7AD9\\u4F7F\\u7528 Next.js + Contentlayer \\u6784\\u5EFA\\uFF0C\\u6240\\u6709\\u5185\\u5BB9\\u4EE5 MDX \\u6587\\u4EF6\\u7BA1\\u7406\\u3002\"})]})}function u(e={}){let{wrapper:n}=e.components||{};return n?(0,t.jsx)(n,{...e,children:(0,t.jsx)(h,{...e})}):h(e)}return M(C);})();\n;return Component;"
+  },
+  "_id": "blog/hello-world.mdx",
+  "_raw": {
+    "sourceFilePath": "blog/hello-world.mdx",
+    "sourceFileName": "hello-world.mdx",
+    "sourceFileDir": "blog",
+    "contentType": "mdx",
+    "flattenedPath": "blog/hello-world"
+  },
+  "type": "Post",
+  "readingTime": 1
+}

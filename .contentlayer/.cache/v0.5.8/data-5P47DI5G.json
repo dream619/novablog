@@ -1,3 +1,97 @@
 {
-  "cacheItemsMap": {}
+  "cacheItemsMap": {
+    "blog/hello-world.mdx": {
+      "document": {
+        "slug": "hello-world",
+        "title": "Hello World — 我的第一个博客文章",
+        "summary": "这是博客的第一篇文章，介绍一下这个站点的定位和未来的写作计划。",
+        "date": "2026-05-01T00:00:00.000Z",
+        "tags": [
+          "公告",
+          "杂谈"
+        ],
+        "published": true,
+        "featured": true,
+        "attachment_currency": "CNY",
+        "body": {
+          "raw": "\n## 关于这个博客\n\n这个站点是我作为独立开发者的个人博客。我会在这里分享：\n\n- 技术实践和开发经验\n- 独立开发的思考和感悟\n- 我开发的工具和产品\n\n## 技术栈\n\n本站使用 Next.js + Contentlayer 构建，所有内容以 MDX 文件管理。\n",
+          "code": "var Component=(()=>{var a=Object.create;var o=Object.defineProperty;var m=Object.getOwnPropertyDescriptor;var x=Object.getOwnPropertyNames;var p=Object.getPrototypeOf,_=Object.prototype.hasOwnProperty;var f=(e,n)=>()=>(n||e((n={exports:{}}).exports,n),n.exports),j=(e,n)=>{for(var r in n)o(e,r,{get:n[r],enumerable:!0})},c=(e,n,r,i)=>{if(n&&typeof n==\"object\"||typeof n==\"function\")for(let l of x(n))!_.call(e,l)&&l!==r&&o(e,l,{get:()=>n[l],enumerable:!(i=m(n,l))||i.enumerable});return e};var g=(e,n,r)=>(r=e!=null?a(p(e)):{},c(n||!e||!e.__esModule?o(r,\"default\",{value:e,enumerable:!0}):r,e)),M=e=>c(o({},\"__esModule\",{value:!0}),e);var d=f((X,s)=>{s.exports=_jsx_runtime});var C={};j(C,{default:()=>u,frontmatter:()=>y});var t=g(d()),y={slug:\"hello-world\",title:\"Hello World \\u2014 \\u6211\\u7684\\u7B2C\\u4E00\\u4E2A\\u535A\\u5BA2\\u6587\\u7AE0\",summary:\"\\u8FD9\\u662F\\u535A\\u5BA2\\u7684\\u7B2C\\u4E00\\u7BC7\\u6587\\u7AE0\\uFF0C\\u4ECB\\u7ECD\\u4E00\\u4E0B\\u8FD9\\u4E2A\\u7AD9\\u70B9\\u7684\\u5B9A\\u4F4D\\u548C\\u672A\\u6765\\u7684\\u5199\\u4F5C\\u8BA1\\u5212\\u3002\",date:\"2026-05-01\",tags:[\"\\u516C\\u544A\",\"\\u6742\\u8C08\"],published:!0,featured:!0};function h(e){let n={h2:\"h2\",li:\"li\",p:\"p\",ul:\"ul\",...e.components};return(0,t.jsxs)(t.Fragment,{children:[(0,t.jsx)(n.h2,{children:\"\\u5173\\u4E8E\\u8FD9\\u4E2A\\u535A\\u5BA2\"}),`\n`,(0,t.jsx)(n.p,{children:\"\\u8FD9\\u4E2A\\u7AD9\\u70B9\\u662F\\u6211\\u4F5C\\u4E3A\\u72EC\\u7ACB\\u5F00\\u53D1\\u8005\\u7684\\u4E2A\\u4EBA\\u535A\\u5BA2\\u3002\\u6211\\u4F1A\\u5728\\u8FD9\\u91CC\\u5206\\u4EAB\\uFF1A\"}),`\n`,(0,t.jsxs)(n.ul,{children:[`\n`,(0,t.jsx)(n.li,{children:\"\\u6280\\u672F\\u5B9E\\u8DF5\\u548C\\u5F00\\u53D1\\u7ECF\\u9A8C\"}),`\n`,(0,t.jsx)(n.li,{children:\"\\u72EC\\u7ACB\\u5F00\\u53D1\\u7684\\u601D\\u8003\\u548C\\u611F\\u609F\"}),`\n`,(0,t.jsx)(n.li,{children:\"\\u6211\\u5F00\\u53D1\\u7684\\u5DE5\\u5177\\u548C\\u4EA7\\u54C1\"}),`\n`]}),`\n`,(0,t.jsx)(n.h2,{children:\"\\u6280\\u672F\\u6808\"}),`\n`,(0,t.jsx)(n.p,{children:\"\\u672C\\u7AD9\\u4F7F\\u7528 Next.js + Contentlayer \\u6784\\u5EFA\\uFF0C\\u6240\\u6709\\u5185\\u5BB9\\u4EE5 MDX \\u6587\\u4EF6\\u7BA1\\u7406\\u3002\"})]})}function u(e={}){let{wrapper:n}=e.components||{};return n?(0,t.jsx)(n,{...e,children:(0,t.jsx)(h,{...e})}):h(e)}return M(C);})();\n;return Component;"
+        },
+        "_id": "blog/hello-world.mdx",
+        "_raw": {
+          "sourceFilePath": "blog/hello-world.mdx",
+          "sourceFileName": "hello-world.mdx",
+          "sourceFileDir": "blog",
+          "contentType": "mdx",
+          "flattenedPath": "blog/hello-world"
+        },
+        "type": "Post",
+        "readingTime": 1
+      },
+      "documentHash": "1778649367163",
+      "hasWarnings": false,
+      "documentTypeName": "Post"
+    },
+    "blog/my-tool-release.mdx": {
+      "document": {
+        "slug": "my-tool-release",
+        "title": "Tool Pro v2.0 — 跨平台效率工具发布",
+        "summary": "历时三个月重构，Tool Pro v2.0 正式发布。支持 macOS/Windows/Linux，性能提升 3 倍。",
+        "date": "2026-05-05T00:00:00.000Z",
+        "tags": [
+          "产品发布",
+          "效率工具"
+        ],
+        "published": true,
+        "featured": true,
+        "coverImage": "/images/blog/my-tool-release/cover.png",
+        "attachment_fileName": "Tool-Pro-v2.0.zip",
+        "attachment_filePath": "/files/tool-v2.zip",
+        "attachment_fileSize": 52428800,
+        "attachment_price": 29.9,
+        "attachment_currency": "CNY",
+        "attachment_description": "包含 Tool Pro v2.0 安装包 + 使用指南 PDF + 示例配置文件",
+        "attachment_stripePaymentLink": "https://buy.stripe.com/test_xxx",
+        "attachment_paymentChinaUrl": "/images/blog/my-tool-release/qrcode.png",
+        "body": {
+          "raw": "\n## 概述\n\n经过三个月的密集开发，Tool Pro v2.0 终于来了！\n\n## 新特性\n\n- **全新的插件系统**：支持第三方扩展\n- **性能提升**：核心算法重写，启动速度提升 3 倍\n- **跨平台支持**：macOS / Windows / Linux 全平台覆盖\n- **深色模式**：跟随系统自动切换\n\n## 下载\n\n附件中包含 v2.0 正式版安装包，购买后即可下载。\n",
+          "code": "var Component=(()=>{var d=Object.create;var i=Object.defineProperty;var u=Object.getOwnPropertyDescriptor;var p=Object.getOwnPropertyNames;var g=Object.getPrototypeOf,_=Object.prototype.hasOwnProperty;var x=(t,e)=>()=>(e||t((e={exports:{}}).exports,e),e.exports),f=(t,e)=>{for(var r in e)i(t,r,{get:e[r],enumerable:!0})},a=(t,e,r,l)=>{if(e&&typeof e==\"object\"||typeof e==\"function\")for(let o of p(e))!_.call(t,o)&&o!==r&&i(t,o,{get:()=>e[o],enumerable:!(l=u(e,o))||l.enumerable});return t};var v=(t,e,r)=>(r=t!=null?d(g(t)):{},a(e||!t||!t.__esModule?i(r,\"default\",{value:t,enumerable:!0}):r,t)),y=t=>a(i({},\"__esModule\",{value:!0}),t);var s=x((b,c)=>{c.exports=_jsx_runtime});var j={};f(j,{default:()=>m,frontmatter:()=>P});var n=v(s()),P={slug:\"my-tool-release\",title:\"Tool Pro v2.0 \\u2014 \\u8DE8\\u5E73\\u53F0\\u6548\\u7387\\u5DE5\\u5177\\u53D1\\u5E03\",summary:\"\\u5386\\u65F6\\u4E09\\u4E2A\\u6708\\u91CD\\u6784\\uFF0CTool Pro v2.0 \\u6B63\\u5F0F\\u53D1\\u5E03\\u3002\\u652F\\u6301 macOS/Windows/Linux\\uFF0C\\u6027\\u80FD\\u63D0\\u5347 3 \\u500D\\u3002\",date:\"2026-05-05\",tags:[\"\\u4EA7\\u54C1\\u53D1\\u5E03\",\"\\u6548\\u7387\\u5DE5\\u5177\"],published:!0,featured:!0,coverImage:\"/images/blog/my-tool-release/cover.png\",attachment_fileName:\"Tool-Pro-v2.0.zip\",attachment_filePath:\"/files/tool-v2.zip\",attachment_fileSize:52428800,attachment_price:29.9,attachment_currency:\"CNY\",attachment_description:\"\\u5305\\u542B Tool Pro v2.0 \\u5B89\\u88C5\\u5305 + \\u4F7F\\u7528\\u6307\\u5357 PDF + \\u793A\\u4F8B\\u914D\\u7F6E\\u6587\\u4EF6\",attachment_stripePaymentLink:\"https://buy.stripe.com/test_xxx\",attachment_paymentChinaUrl:\"/images/blog/my-tool-release/qrcode.png\"};function h(t){let e={h2:\"h2\",li:\"li\",p:\"p\",strong:\"strong\",ul:\"ul\",...t.components};return(0,n.jsxs)(n.Fragment,{children:[(0,n.jsx)(e.h2,{children:\"\\u6982\\u8FF0\"}),`\n`,(0,n.jsx)(e.p,{children:\"\\u7ECF\\u8FC7\\u4E09\\u4E2A\\u6708\\u7684\\u5BC6\\u96C6\\u5F00\\u53D1\\uFF0CTool Pro v2.0 \\u7EC8\\u4E8E\\u6765\\u4E86\\uFF01\"}),`\n`,(0,n.jsx)(e.h2,{children:\"\\u65B0\\u7279\\u6027\"}),`\n`,(0,n.jsxs)(e.ul,{children:[`\n`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:\"\\u5168\\u65B0\\u7684\\u63D2\\u4EF6\\u7CFB\\u7EDF\"}),\"\\uFF1A\\u652F\\u6301\\u7B2C\\u4E09\\u65B9\\u6269\\u5C55\"]}),`\n`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:\"\\u6027\\u80FD\\u63D0\\u5347\"}),\"\\uFF1A\\u6838\\u5FC3\\u7B97\\u6CD5\\u91CD\\u5199\\uFF0C\\u542F\\u52A8\\u901F\\u5EA6\\u63D0\\u5347 3 \\u500D\"]}),`\n`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:\"\\u8DE8\\u5E73\\u53F0\\u652F\\u6301\"}),\"\\uFF1AmacOS / Windows / Linux \\u5168\\u5E73\\u53F0\\u8986\\u76D6\"]}),`\n`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:\"\\u6DF1\\u8272\\u6A21\\u5F0F\"}),\"\\uFF1A\\u8DDF\\u968F\\u7CFB\\u7EDF\\u81EA\\u52A8\\u5207\\u6362\"]}),`\n`]}),`\n`,(0,n.jsx)(e.h2,{children:\"\\u4E0B\\u8F7D\"}),`\n`,(0,n.jsx)(e.p,{children:\"\\u9644\\u4EF6\\u4E2D\\u5305\\u542B v2.0 \\u6B63\\u5F0F\\u7248\\u5B89\\u88C5\\u5305\\uFF0C\\u8D2D\\u4E70\\u540E\\u5373\\u53EF\\u4E0B\\u8F7D\\u3002\"})]})}function m(t={}){let{wrapper:e}=t.components||{};return e?(0,n.jsx)(e,{...t,children:(0,n.jsx)(h,{...t})}):h(t)}return y(j);})();\n;return Component;"
+        },
+        "_id": "blog/my-tool-release.mdx",
+        "_raw": {
+          "sourceFilePath": "blog/my-tool-release.mdx",
+          "sourceFileName": "my-tool-release.mdx",
+          "sourceFileDir": "blog",
+          "contentType": "mdx",
+          "flattenedPath": "blog/my-tool-release"
+        },
+        "type": "Post",
+        "readingTime": 1
+      },
+      "documentHash": "1778649369335",
+      "hasWarnings": false,
+      "documentTypeName": "Post"
+    },
+    "pages/about.mdx": {
+      "document": {
+        "title": "关于",
+        "body": {
+          "raw": "\n## 关于我\n\n一名独立开发者，专注于跨平台桌面工具的开发。\n\n## 联系方式\n\n- GitHub: [github.com/yourname](https://github.com/yourname)\n- Email: your@email.com\n",
+          "code": "var Component=(()=>{var s=Object.create;var o=Object.defineProperty;var d=Object.getOwnPropertyDescriptor;var x=Object.getOwnPropertyNames;var p=Object.getPrototypeOf,_=Object.prototype.hasOwnProperty;var f=(t,n)=>()=>(n||t((n={exports:{}}).exports,n),n.exports),j=(t,n)=>{for(var r in n)o(t,r,{get:n[r],enumerable:!0})},l=(t,n,r,c)=>{if(n&&typeof n==\"object\"||typeof n==\"function\")for(let i of x(n))!_.call(t,i)&&i!==r&&o(t,i,{get:()=>n[i],enumerable:!(c=d(n,i))||c.enumerable});return t};var g=(t,n,r)=>(r=t!=null?s(p(t)):{},l(n||!t||!t.__esModule?o(r,\"default\",{value:t,enumerable:!0}):r,t)),y=t=>l(o({},\"__esModule\",{value:!0}),t);var h=f((D,a)=>{a.exports=_jsx_runtime});var M={};j(M,{default:()=>u,frontmatter:()=>b});var e=g(h()),b={title:\"\\u5173\\u4E8E\"};function m(t){let n={a:\"a\",h2:\"h2\",li:\"li\",p:\"p\",ul:\"ul\",...t.components};return(0,e.jsxs)(e.Fragment,{children:[(0,e.jsx)(n.h2,{children:\"\\u5173\\u4E8E\\u6211\"}),`\n`,(0,e.jsx)(n.p,{children:\"\\u4E00\\u540D\\u72EC\\u7ACB\\u5F00\\u53D1\\u8005\\uFF0C\\u4E13\\u6CE8\\u4E8E\\u8DE8\\u5E73\\u53F0\\u684C\\u9762\\u5DE5\\u5177\\u7684\\u5F00\\u53D1\\u3002\"}),`\n`,(0,e.jsx)(n.h2,{children:\"\\u8054\\u7CFB\\u65B9\\u5F0F\"}),`\n`,(0,e.jsxs)(n.ul,{children:[`\n`,(0,e.jsxs)(n.li,{children:[\"GitHub: \",(0,e.jsx)(n.a,{href:\"https://github.com/yourname\",children:\"github.com/yourname\"})]}),`\n`,(0,e.jsx)(n.li,{children:\"Email: your@email.com\"}),`\n`]})]})}function u(t={}){let{wrapper:n}=t.components||{};return n?(0,e.jsx)(n,{...t,children:(0,e.jsx)(m,{...t})}):m(t)}return y(M);})();\n;return Component;"
+        },
+        "_id": "pages/about.mdx",
+        "_raw": {
+          "sourceFilePath": "pages/about.mdx",
+          "sourceFileName": "about.mdx",
+          "sourceFileDir": "pages",
+          "contentType": "mdx",
+          "flattenedPath": "pages/about"
+        },
+        "type": "Page"
+      },
+      "documentHash": "1778649370646",
+      "hasWarnings": false,
+      "documentTypeName": "Page"
+    }
+  }
 }

@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "title": "关于",
+    "body": {
+      "raw": "\n## 关于我\n\n一名独立开发者，专注于跨平台桌面工具的开发。\n\n## 联系方式\n\n- GitHub: [github.com/yourname](https://github.com/yourname)\n- Email: your@email.com\n",
+      "code": "var Component=(()=>{var s=Object.create;var o=Object.defineProperty;var d=Object.getOwnPropertyDescriptor;var x=Object.getOwnPropertyNames;var p=Object.getPrototypeOf,_=Object.prototype.hasOwnProperty;var f=(t,n)=>()=>(n||t((n={exports:{}}).exports,n),n.exports),j=(t,n)=>{for(var r in n)o(t,r,{get:n[r],enumerable:!0})},l=(t,n,r,c)=>{if(n&&typeof n==\"object\"||typeof n==\"function\")for(let i of x(n))!_.call(t,i)&&i!==r&&o(t,i,{get:()=>n[i],enumerable:!(c=d(n,i))||c.enumerable});return t};var g=(t,n,r)=>(r=t!=null?s(p(t)):{},l(n||!t||!t.__esModule?o(r,\"default\",{value:t,enumerable:!0}):r,t)),y=t=>l(o({},\"__esModule\",{value:!0}),t);var h=f((D,a)=>{a.exports=_jsx_runtime});var M={};j(M,{default:()=>u,frontmatter:()=>b});var e=g(h()),b={title:\"\\u5173\\u4E8E\"};function m(t){let n={a:\"a\",h2:\"h2\",li:\"li\",p:\"p\",ul:\"ul\",...t.components};return(0,e.jsxs)(e.Fragment,{children:[(0,e.jsx)(n.h2,{children:\"\\u5173\\u4E8E\\u6211\"}),`\n`,(0,e.jsx)(n.p,{children:\"\\u4E00\\u540D\\u72EC\\u7ACB\\u5F00\\u53D1\\u8005\\uFF0C\\u4E13\\u6CE8\\u4E8E\\u8DE8\\u5E73\\u53F0\\u684C\\u9762\\u5DE5\\u5177\\u7684\\u5F00\\u53D1\\u3002\"}),`\n`,(0,e.jsx)(n.h2,{children:\"\\u8054\\u7CFB\\u65B9\\u5F0F\"}),`\n`,(0,e.jsxs)(n.ul,{children:[`\n`,(0,e.jsxs)(n.li,{children:[\"GitHub: \",(0,e.jsx)(n.a,{href:\"https://github.com/yourname\",children:\"github.com/yourname\"})]}),`\n`,(0,e.jsx)(n.li,{children:\"Email: your@email.com\"}),`\n`]})]})}function u(t={}){let{wrapper:n}=t.components||{};return n?(0,e.jsx)(n,{...t,children:(0,e.jsx)(m,{...t})}):m(t)}return y(M);})();\n;return Component;"
+    },
+    "_id": "pages/about.mdx",
+    "_raw": {
+      "sourceFilePath": "pages/about.mdx",
+      "sourceFileName": "about.mdx",
+      "sourceFileDir": "pages",
+      "contentType": "mdx",
+      "flattenedPath": "pages/about"
+    },
+    "type": "Page"
+  }
+]

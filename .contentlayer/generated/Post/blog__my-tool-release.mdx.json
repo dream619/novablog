@@ -1,0 +1,35 @@
+{
+  "slug": "my-tool-release",
+  "title": "Tool Pro v2.0 — 跨平台效率工具发布",
+  "summary": "历时三个月重构，Tool Pro v2.0 正式发布。支持 macOS/Windows/Linux，性能提升 3 倍。",
+  "date": "2026-05-05T00:00:00.000Z",
+  "tags": [
+    "产品发布",
+    "效率工具"
+  ],
+  "published": true,
+  "featured": true,
+  "coverImage": "/images/blog/my-tool-release/cover.png",
+  "attachment_fileName": "Tool-Pro-v2.0.zip",
+  "attachment_filePath": "/files/tool-v2.zip",
+  "attachment_fileSize": 52428800,
+  "attachment_price": 29.9,
+  "attachment_currency": "CNY",
+  "attachment_description": "包含 Tool Pro v2.0 安装包 + 使用指南 PDF + 示例配置文件",
+  "attachment_stripePaymentLink": "https://buy.stripe.com/test_xxx",
+  "attachment_paymentChinaUrl": "/images/blog/my-tool-release/qrcode.png",
+  "body": {
+    "raw": "\n## 概述\n\n经过三个月的密集开发，Tool Pro v2.0 终于来了！\n\n## 新特性\n\n- **全新的插件系统**：支持第三方扩展\n- **性能提升**：核心算法重写，启动速度提升 3 倍\n- **跨平台支持**：macOS / Windows / Linux 全平台覆盖\n- **深色模式**：跟随系统自动切换\n\n## 下载\n\n附件中包含 v2.0 正式版安装包，购买后即可下载。\n",
+    "code": "var Component=(()=>{var d=Object.create;var i=Object.defineProperty;var u=Object.getOwnPropertyDescriptor;var p=Object.getOwnPropertyNames;var g=Object.getPrototypeOf,_=Object.prototype.hasOwnProperty;var x=(t,e)=>()=>(e||t((e={exports:{}}).exports,e),e.exports),f=(t,e)=>{for(var r in e)i(t,r,{get:e[r],enumerable:!0})},a=(t,e,r,l)=>{if(e&&typeof e==\"object\"||typeof e==\"function\")for(let o of p(e))!_.call(t,o)&&o!==r&&i(t,o,{get:()=>e[o],enumerable:!(l=u(e,o))||l.enumerable});return t};var v=(t,e,r)=>(r=t!=null?d(g(t)):{},a(e||!t||!t.__esModule?i(r,\"default\",{value:t,enumerable:!0}):r,t)),y=t=>a(i({},\"__esModule\",{value:!0}),t);var s=x((b,c)=>{c.exports=_jsx_runtime});var j={};f(j,{default:()=>m,frontmatter:()=>P});var n=v(s()),P={slug:\"my-tool-release\",title:\"Tool Pro v2.0 \\u2014 \\u8DE8\\u5E73\\u53F0\\u6548\\u7387\\u5DE5\\u5177\\u53D1\\u5E03\",summary:\"\\u5386\\u65F6\\u4E09\\u4E2A\\u6708\\u91CD\\u6784\\uFF0CTool Pro v2.0 \\u6B63\\u5F0F\\u53D1\\u5E03\\u3002\\u652F\\u6301 macOS/Windows/Linux\\uFF0C\\u6027\\u80FD\\u63D0\\u5347 3 \\u500D\\u3002\",date:\"2026-05-05\",tags:[\"\\u4EA7\\u54C1\\u53D1\\u5E03\",\"\\u6548\\u7387\\u5DE5\\u5177\"],published:!0,featured:!0,coverImage:\"/images/blog/my-tool-release/cover.png\",attachment_fileName:\"Tool-Pro-v2.0.zip\",attachment_filePath:\"/files/tool-v2.zip\",attachment_fileSize:52428800,attachment_price:29.9,attachment_currency:\"CNY\",attachment_description:\"\\u5305\\u542B Tool Pro v2.0 \\u5B89\\u88C5\\u5305 + \\u4F7F\\u7528\\u6307\\u5357 PDF + \\u793A\\u4F8B\\u914D\\u7F6E\\u6587\\u4EF6\",attachment_stripePaymentLink:\"https://buy.stripe.com/test_xxx\",attachment_paymentChinaUrl:\"/images/blog/my-tool-release/qrcode.png\"};function h(t){let e={h2:\"h2\",li:\"li\",p:\"p\",strong:\"strong\",ul:\"ul\",...t.components};return(0,n.jsxs)(n.Fragment,{children:[(0,n.jsx)(e.h2,{children:\"\\u6982\\u8FF0\"}),`\n`,(0,n.jsx)(e.p,{children:\"\\u7ECF\\u8FC7\\u4E09\\u4E2A\\u6708\\u7684\\u5BC6\\u96C6\\u5F00\\u53D1\\uFF0CTool Pro v2.0 \\u7EC8\\u4E8E\\u6765\\u4E86\\uFF01\"}),`\n`,(0,n.jsx)(e.h2,{children:\"\\u65B0\\u7279\\u6027\"}),`\n`,(0,n.jsxs)(e.ul,{children:[`\n`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:\"\\u5168\\u65B0\\u7684\\u63D2\\u4EF6\\u7CFB\\u7EDF\"}),\"\\uFF1A\\u652F\\u6301\\u7B2C\\u4E09\\u65B9\\u6269\\u5C55\"]}),`\n`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:\"\\u6027\\u80FD\\u63D0\\u5347\"}),\"\\uFF1A\\u6838\\u5FC3\\u7B97\\u6CD5\\u91CD\\u5199\\uFF0C\\u542F\\u52A8\\u901F\\u5EA6\\u63D0\\u5347 3 \\u500D\"]}),`\n`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:\"\\u8DE8\\u5E73\\u53F0\\u652F\\u6301\"}),\"\\uFF1AmacOS / Windows / Linux \\u5168\\u5E73\\u53F0\\u8986\\u76D6\"]}),`\n`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:\"\\u6DF1\\u8272\\u6A21\\u5F0F\"}),\"\\uFF1A\\u8DDF\\u968F\\u7CFB\\u7EDF\\u81EA\\u52A8\\u5207\\u6362\"]}),`\n`]}),`\n`,(0,n.jsx)(e.h2,{children:\"\\u4E0B\\u8F7D\"}),`\n`,(0,n.jsx)(e.p,{children:\"\\u9644\\u4EF6\\u4E2D\\u5305\\u542B v2.0 \\u6B63\\u5F0F\\u7248\\u5B89\\u88C5\\u5305\\uFF0C\\u8D2D\\u4E70\\u540E\\u5373\\u53EF\\u4E0B\\u8F7D\\u3002\"})]})}function m(t={}){let{wrapper:e}=t.components||{};return e?(0,n.jsx)(e,{...t,children:(0,n.jsx)(h,{...t})}):h(t)}return y(j);})();\n;return Component;"
+  },
+  "_id": "blog/my-tool-release.mdx",
+  "_raw": {
+    "sourceFilePath": "blog/my-tool-release.mdx",
+    "sourceFileName": "my-tool-release.mdx",
+    "sourceFileDir": "blog",
+    "contentType": "mdx",
+    "flattenedPath": "blog/my-tool-release"
+  },
+  "type": "Post",
+  "readingTime": 1
+}
