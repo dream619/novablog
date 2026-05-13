@@ -44,6 +44,7 @@ export const Page = defineDocumentType(() => ({
 }));
 
 export default makeSource({
+  disableImportAliasWarning: true,
   contentDirPath: 'content',
   documentTypes: [Post, Page],
   mdx: {
