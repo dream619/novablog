@@ -38,6 +38,7 @@ export type Post = {
   attachment_price?: number | undefined
   attachment_currency: string
   attachment_description?: string | undefined
+  attachment_stripePriceId?: string | undefined
   attachment_stripePaymentLink?: string | undefined
   attachment_paymentChinaUrl?: string | undefined
   /** MDX file body */

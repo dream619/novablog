@@ -19,6 +19,7 @@ export const Post = defineDocumentType(() => ({
     attachment_price: { type: 'number' },
     attachment_currency: { type: 'string', default: 'CNY' },
     attachment_description: { type: 'string' },
+    attachment_stripePriceId: { type: 'string' },
     attachment_stripePaymentLink: { type: 'string' },
     attachment_paymentChinaUrl: { type: 'string' },
   },
