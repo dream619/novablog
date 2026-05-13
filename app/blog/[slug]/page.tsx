@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { getPost, getAllPostSlugs } from '@/lib/content';
 import { PostMeta } from '@/components/blog/PostMeta';
 import { PostContent } from '@/components/blog/PostContent';
+import { PostAttachment } from '@/components/blog/PostAttachment';
 import type { Metadata } from 'next';
 
 interface Props {
@@ -42,6 +43,12 @@ export default async function BlogPostPage({ params }: Props) {
       </header>
 
       <PostContent code={post.body.code} />
+
+      {post.attachment && (
+        <div className="mt-12 pt-8 border-t border-surface-border">
+          <PostAttachment attachment={post.attachment} slug={post.slug} />
+        </div>
+      )}
     </article>
   );
 }
