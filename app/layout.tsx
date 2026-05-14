@@ -1,16 +1,19 @@
-import type { Metadata } from 'next';
-import { siteConfig } from '@/config/site';
+import { getSiteConfig } from '@/config/site';
 import { Providers } from './providers';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import './globals.css';
 
-export const metadata: Metadata = {
-  title: { default: siteConfig.title, template: `%s | ${siteConfig.name}` },
-  description: siteConfig.description,
-};
+export async function generateMetadata() {
+  const config = await getSiteConfig();
+  return {
+    title: { default: config.title, template: `%s | ${config.name}` },
+    description: config.description,
+  };
+}
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const config = await getSiteConfig();
   return (
     <html lang="zh-CN" suppressHydrationWarning>
       <body>
