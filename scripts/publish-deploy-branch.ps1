@@ -12,7 +12,7 @@ $releaseDir = Join-Path $root "release"
 $artifactPath = Join-Path $releaseDir $ArtifactName
 $manifestPath = Join-Path $releaseDir "release-manifest.json"
 $deployScript = Join-Path $root "scripts\server\deploy-release.sh"
-$tmpRoot = Join-Path $root ".release-temp"
+$tmpRoot = Join-Path $env:TEMP "novablog-release-publish"
 $cloneDir = Join-Path $tmpRoot "deploy-branch"
 
 if (-not (Test-Path $artifactPath)) {
@@ -27,10 +27,10 @@ if (-not $existingRemote) {
   git remote add $RemoteName $RepoUrl
 }
 
-if (Test-Path $cloneDir) {
-  Remove-Item -LiteralPath $cloneDir -Recurse -Force
+if (Test-Path $tmpRoot) {
+  Remove-Item -LiteralPath $tmpRoot -Recurse -Force
 }
-New-Item -ItemType Directory -Path $cloneDir | Out-Null
+New-Item -ItemType Directory -Path $tmpRoot | Out-Null
 
 Push-Location $tmpRoot
 try {
@@ -85,4 +85,7 @@ This branch stores the prebuilt release artifact used by the production server.
 }
 finally {
   Pop-Location
+  if (Test-Path $tmpRoot) {
+    Remove-Item -LiteralPath $tmpRoot -Recurse -Force
+  }
 }
