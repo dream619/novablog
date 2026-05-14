@@ -1,0 +1,7 @@
+﻿{
+    "artifact":  "novablog-release.tar.gz",
+    "builtAt":  "2026-05-15T05:49:33",
+    "sourceCommit":  "91a0abe",
+    "node":  "v22.22.2",
+    "next":  "16.2.6"
+}
