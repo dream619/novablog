@@ -8,6 +8,10 @@ export function Footer() {
           © {new Date().getFullYear()} {siteConfig.name}.
         </p>
         <div className="flex items-center gap-4">
+          <a href="/admin/login"
+             className="text-sm text-text-tertiary hover:text-text-primary">
+            管理
+          </a>
           {siteConfig.links.github && (
             <a href={siteConfig.links.github} target="_blank" rel="noopener noreferrer"
                className="text-sm text-text-tertiary hover:text-text-primary">
