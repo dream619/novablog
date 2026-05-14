@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 interface AttachmentData {
   fileName: string;
@@ -19,28 +19,42 @@ interface PostAttachmentProps {
 }
 
 function formatSize(bytes: number): string {
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  if (bytes < 1024 * 1024) {
+    return `${(bytes / 1024).toFixed(1)} KB`;
+  }
+
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 }
 
 function formatPrice(price: number, currency: string): string {
-  if (currency === 'CNY') return `¥${price}`;
+  if (currency === 'CNY') {
+    return `¥${price}`;
+  }
+
   return `$${price}`;
 }
 
+function getInitialUnlockedState(slug: string) {
+  if (typeof window === 'undefined') {
+    return false;
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  return params.get('paid') === '1' || localStorage.getItem(`paid_${slug}`) === 'true';
+}
+
 export function PostAttachment({ attachment, slug }: PostAttachmentProps) {
-  const [unlocked, setUnlocked] = useState(false);
+  const [unlocked, setUnlocked] = useState(() => getInitialUnlockedState(slug));
   const [showChinaPay, setShowChinaPay] = useState(false);
 
   useEffect(() => {
+    if (typeof window === 'undefined') {
+      return;
+    }
+
     const params = new URLSearchParams(window.location.search);
     if (params.get('paid') === '1') {
-      setUnlocked(true);
       window.history.replaceState({}, '', window.location.pathname);
-    }
-    const local = localStorage.getItem(`paid_${slug}`);
-    if (local === 'true') {
-      setUnlocked(true);
     }
   }, [slug]);
 
@@ -52,23 +66,21 @@ export function PostAttachment({ attachment, slug }: PostAttachmentProps) {
 
   return (
     <div className="rounded-[var(--radius-lg)] border-2 border-accent/20 bg-surface p-6">
-      <h3 className="text-heading-3 text-text-primary mb-4">📎 附件下载</h3>
+      <h3 className="mb-4 text-heading-3 text-text-primary">附件下载</h3>
 
-      <div className="flex items-center justify-between p-4 rounded-[var(--radius-md)] bg-bg-secondary mb-4">
+      <div className="mb-4 flex items-center justify-between rounded-[var(--radius-md)] bg-bg-secondary p-4">
         <div>
           <p className="font-medium text-text-primary">{attachment.fileName}</p>
           <p className="text-sm text-text-tertiary">{formatSize(attachment.fileSize)}</p>
         </div>
         {attachment.description && (
-          <p className="text-sm text-text-secondary max-w-xs text-right">
-            {attachment.description}
-          </p>
+          <p className="max-w-xs text-right text-sm text-text-secondary">{attachment.description}</p>
         )}
       </div>
 
       {!unlocked && (
         <div>
-          <p className="text-lg font-semibold text-text-primary mb-4">
+          <p className="mb-4 text-lg font-semibold text-text-primary">
             价格：{formatPrice(attachment.price, attachment.currency)}
           </p>
 
@@ -78,16 +90,16 @@ export function PostAttachment({ attachment, slug }: PostAttachmentProps) {
                 href={attachment.stripePaymentLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center px-6 py-2.5 rounded-[var(--radius-md)] bg-accent text-white font-medium hover:bg-accent-hover transition-colors"
+                className="inline-flex items-center rounded-[var(--radius-md)] bg-accent px-6 py-2.5 font-medium text-white transition-colors hover:bg-accent-hover"
               >
-                境外支付（Stripe）
+                海外支付（Stripe）
               </a>
             )}
 
             {attachment.paymentChinaUrl && (
               <button
                 onClick={() => setShowChinaPay(true)}
-                className="inline-flex items-center px-6 py-2.5 rounded-[var(--radius-md)] border border-surface-border text-text-primary font-medium hover:bg-surface-hover transition-colors"
+                className="inline-flex items-center rounded-[var(--radius-md)] border border-surface-border px-6 py-2.5 font-medium text-text-primary transition-colors hover:bg-surface-hover"
               >
                 国内支付
               </button>
@@ -97,26 +109,33 @@ export function PostAttachment({ attachment, slug }: PostAttachmentProps) {
       )}
 
       {showChinaPay && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50" onClick={() => setShowChinaPay(false)}>
-          <div className="bg-surface p-8 rounded-[var(--radius-lg)] max-w-sm w-full mx-4" onClick={e => e.stopPropagation()}>
-            <h4 className="text-heading-3 text-text-primary mb-4">扫码支付</h4>
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
+          onClick={() => setShowChinaPay(false)}
+        >
+          <div
+            className="mx-4 w-full max-w-sm rounded-[var(--radius-lg)] bg-surface p-8"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <h4 className="mb-4 text-heading-3 text-text-primary">扫码支付</h4>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={attachment.paymentChinaUrl}
               alt="支付二维码"
-              className="w-full aspect-square object-contain mb-4 rounded-[var(--radius-md)]"
+              className="mb-4 aspect-square w-full rounded-[var(--radius-md)] object-contain"
             />
-            <p className="text-sm text-text-secondary mb-4 text-center">
-              支付完成后点击下方按钮解锁下载
+            <p className="mb-4 text-center text-sm text-text-secondary">
+              支付完成后，点击下方按钮解锁下载。
             </p>
             <button
               onClick={handleChinaPayConfirm}
-              className="w-full px-6 py-2.5 rounded-[var(--radius-md)] bg-accent text-white font-medium hover:bg-accent-hover transition-colors"
+              className="w-full rounded-[var(--radius-md)] bg-accent px-6 py-2.5 font-medium text-white transition-colors hover:bg-accent-hover"
             >
               我已支付，解锁下载
             </button>
             <button
               onClick={() => setShowChinaPay(false)}
-              className="w-full mt-2 px-6 py-2.5 rounded-[var(--radius-md)] text-text-tertiary hover:text-text-primary transition-colors"
+              className="mt-2 w-full rounded-[var(--radius-md)] px-6 py-2.5 text-text-tertiary transition-colors hover:text-text-primary"
             >
               取消
             </button>
@@ -125,12 +144,12 @@ export function PostAttachment({ attachment, slug }: PostAttachmentProps) {
       )}
 
       {unlocked && (
-        <div className="p-4 rounded-[var(--radius-md)] bg-success/10 border border-success/20">
-          <p className="text-sm font-medium text-success mb-3">✅ 购买成功，感谢支持！</p>
+        <div className="rounded-[var(--radius-md)] border border-success/20 bg-success/10 p-4">
+          <p className="mb-3 text-sm font-medium text-success">购买成功，感谢支持。</p>
           <a
             href={attachment.filePath}
             download={attachment.fileName}
-            className="inline-flex items-center px-6 py-2.5 rounded-[var(--radius-md)] bg-accent text-white font-medium hover:bg-accent-hover transition-colors"
+            className="inline-flex items-center rounded-[var(--radius-md)] bg-accent px-6 py-2.5 font-medium text-white transition-colors hover:bg-accent-hover"
           >
             下载 {attachment.fileName}
           </a>

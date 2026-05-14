@@ -1,12 +1,14 @@
-import { siteConfig } from '@/config/site';
+import { getSiteConfig } from '@/lib/config-loader';
 
 export default async function robots() {
+  const config = await getSiteConfig();
+
   return {
     rules: {
       userAgent: '*',
       allow: '/',
       disallow: '/admin/',
     },
-    sitemap: `${siteConfig.url}/sitemap.xml`,
+    sitemap: `${config.url}/sitemap.xml`,
   };
 }

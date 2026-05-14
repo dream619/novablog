@@ -1,70 +1,175 @@
-import { allPosts, allPages } from 'contentlayer2/generated';
-import type { Post } from 'contentlayer2/generated';
+import 'server-only';
 
-export interface PostWithAttachment extends Post {
-  attachment?: {
-    fileName: string;
-    filePath: string;
-    fileSize: number;
-    price: number;
-    currency: string;
-    description?: string;
-    stripePaymentLink?: string;
-    paymentChinaUrl?: string;
-  };
+import { desc, eq } from 'drizzle-orm';
+import { unstable_noStore as noStore } from 'next/cache';
+
+import { getDb, schema } from '@/db';
+
+export interface AttachmentData {
+  fileName: string;
+  filePath: string;
+  fileSize: number;
+  price: number;
+  currency: string;
+  description?: string;
+  stripePaymentLink?: string;
+  paymentChinaUrl?: string;
 }
 
-function normalizePost(post: Post): PostWithAttachment {
+export interface BlogPost {
+  id: string;
+  slug: string;
+  title: string;
+  summary: string;
+  bodyMarkdown: string;
+  tags: string[];
+  published: boolean;
+  featured: boolean;
+  coverImage?: string | null;
+  createdAt: string;
+  updatedAt: string;
+  date: string;
+  readingTime: number;
+  viewCount: number;
+  attachment?: AttachmentData;
+}
+
+export interface AboutPageData {
+  title: string;
+  content: string;
+}
+
+function normalizeSlug(slug: string): string {
+  try {
+    return decodeURIComponent(slug);
+  } catch {
+    return slug;
+  }
+}
+
+function parseTags(raw: string): string[] {
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((tag): tag is string => typeof tag === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+function getReadingTime(markdown: string): number {
+  const words = markdown.trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 200));
+}
+
+function mapPost(row: typeof schema.posts.$inferSelect): BlogPost {
+  const tags = parseTags(row.tags);
+  const bodyMarkdown = row.bodyMdx ?? '';
+
   return {
-    ...post,
-    attachment: (post as any).attachment_fileName
+    id: row.id,
+    slug: row.slug,
+    title: row.title,
+    summary: row.summary,
+    bodyMarkdown,
+    tags,
+    published: Boolean(row.published),
+    featured: Boolean(row.featured),
+    coverImage: row.coverImage,
+    createdAt: row.createdAt,
+    updatedAt: row.updatedAt,
+    date: row.createdAt,
+    readingTime: getReadingTime(bodyMarkdown),
+    viewCount: row.viewCount ?? 0,
+    attachment: row.attachmentFileName && row.attachmentFilePath && row.attachmentFileSize && row.attachmentPrice
       ? {
-          fileName: (post as any).attachment_fileName,
-          filePath: (post as any).attachment_filePath,
-          fileSize: (post as any).attachment_fileSize,
-          price: (post as any).attachment_price,
-          currency: (post as any).attachment_currency || 'CNY',
-          description: (post as any).attachment_description,
-          stripePaymentLink: (post as any).attachment_stripePaymentLink,
-          paymentChinaUrl: (post as any).attachment_paymentChinaUrl,
+          fileName: row.attachmentFileName,
+          filePath: row.attachmentFilePath,
+          fileSize: row.attachmentFileSize,
+          price: row.attachmentPrice,
+          currency: row.attachmentCurrency ?? 'CNY',
+          description: row.attachmentDescription ?? undefined,
+          stripePaymentLink: row.attachmentStripeLink ?? undefined,
+          paymentChinaUrl: row.attachmentChinaQr ?? undefined,
         }
       : undefined,
   };
 }
 
-export function getPublishedPosts(): PostWithAttachment[] {
-  return allPosts
-    .filter((p) => p.published)
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-    .map(normalizePost);
+export async function getPublishedPosts(): Promise<BlogPost[]> {
+  noStore();
+  const db = getDb();
+  const rows = db
+    .select()
+    .from(schema.posts)
+    .where(eq(schema.posts.published, 1))
+    .orderBy(desc(schema.posts.createdAt))
+    .all();
+
+  return rows.map(mapPost);
 }
 
-export function getHomeData() {
-  const all = getPublishedPosts();
+export async function getHomeData() {
+  noStore();
+  const all = await getPublishedPosts();
   return {
-    featured: all.filter((p) => p.featured),
+    featured: all.filter((post) => post.featured),
     recent: all.slice(0, 6),
   };
 }
 
-export function getPaginatedPosts(page = 1, pageSize = 10) {
-  const all = getPublishedPosts();
+export async function getPaginatedPosts(page = 1, pageSize = 10) {
+  noStore();
+  const all = await getPublishedPosts();
+  const safePage = Math.max(1, page);
+
   return {
-    posts: all.slice((page - 1) * pageSize, page * pageSize),
+    posts: all.slice((safePage - 1) * pageSize, safePage * pageSize),
     total: all.length,
-    totalPages: Math.ceil(all.length / pageSize),
+    totalPages: Math.max(1, Math.ceil(all.length / pageSize)),
+    page: safePage,
   };
 }
 
-export function getPost(slug: string): PostWithAttachment | null {
-  const post = allPosts.find((p) => p.slug === slug && p.published);
-  return post ? normalizePost(post) : null;
+export async function getPost(slug: string): Promise<BlogPost | null> {
+  noStore();
+  const db = getDb();
+  const normalizedSlug = normalizeSlug(slug);
+  const row = db
+    .select()
+    .from(schema.posts)
+    .where(eq(schema.posts.slug, normalizedSlug))
+    .get();
+
+  if (!row || !row.published) {
+    return null;
+  }
+
+  return mapPost(row);
 }
 
-export function getPage(slug: string) {
-  return allPages.find((p) => p._raw.flattenedPath === `pages/${slug}`) ?? null;
+export async function getAnyPost(slug: string): Promise<BlogPost | null> {
+  noStore();
+  const db = getDb();
+  const normalizedSlug = normalizeSlug(slug);
+  const row = db
+    .select()
+    .from(schema.posts)
+    .where(eq(schema.posts.slug, normalizedSlug))
+    .get();
+
+  return row ? mapPost(row) : null;
 }
 
-export function getAllPostSlugs() {
-  return allPosts.filter((p) => p.published).map((p) => ({ slug: p.slug }));
+export async function getAboutPage(): Promise<AboutPageData> {
+  noStore();
+  const db = getDb();
+  const rows = db.select().from(schema.settings).all();
+  const settings = new Map(rows.map((row) => [row.key, row.value]));
+
+  return {
+    title: settings.get('page_about_title') || 'About',
+    content:
+      settings.get('page_about_content') ||
+      'This is a personal blog built on Next.js, with all articles stored in SQLite.',
+  };
 }

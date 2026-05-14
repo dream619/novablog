@@ -1,25 +1,29 @@
+import { getSiteConfig } from '@/lib/config-loader';
 import { getPublishedPosts } from '@/lib/content';
-import { siteConfig } from '@/config/site';
 
 export async function GET() {
-  const posts = getPublishedPosts();
+  const [posts, config] = await Promise.all([getPublishedPosts(), getSiteConfig()]);
 
-  const items = posts.map((post) => `
+  const items = posts
+    .map(
+      (post) => `
     <item>
       <title>${escapeXml(post.title)}</title>
-      <link>${siteConfig.url}/blog/${post.slug}</link>
+      <link>${config.url}/blog/${post.slug}</link>
       <description>${escapeXml(post.summary)}</description>
       <pubDate>${new Date(post.date).toUTCString()}</pubDate>
-      <guid>${siteConfig.url}/blog/${post.slug}</guid>
+      <guid>${config.url}/blog/${post.slug}</guid>
     </item>
-  `).join('\n');
+  `,
+    )
+    .join('\n');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>${escapeXml(siteConfig.title)}</title>
-    <link>${siteConfig.url}</link>
-    <description>${escapeXml(siteConfig.description)}</description>
+    <title>${escapeXml(config.title)}</title>
+    <link>${config.url}</link>
+    <description>${escapeXml(config.description)}</description>
     ${items}
   </channel>
 </rss>`;
@@ -29,6 +33,10 @@ export async function GET() {
   });
 }
 
-function escapeXml(s: string): string {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+function escapeXml(value: string) {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }

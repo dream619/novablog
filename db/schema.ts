@@ -25,4 +25,20 @@ export const posts = sqliteTable('posts', {
   attachmentDescription: text('attachment_description'),
   attachmentStripeLink: text('attachment_stripe_link'),
   attachmentChinaQr: text('attachment_china_qr'),
+  viewCount: integer('view_count').notNull().default(0),
+});
+
+export const pageViews = sqliteTable('page_views', {
+  id: text('id').primaryKey(),
+  visitorId: text('visitor_id').notNull(),
+  path: text('path').notNull(),
+  pageType: text('page_type').notNull(),
+  postSlug: text('post_slug'),
+  postTitle: text('post_title'),
+  referer: text('referer'),
+  userAgent: text('user_agent'),
+  ipHash: text('ip_hash'),
+  viewedAt: text('viewed_at').notNull(),
+  viewedDate: text('viewed_date').notNull(),
+  viewedHour: integer('viewed_hour').notNull(),
 });

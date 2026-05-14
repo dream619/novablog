@@ -1,16 +1,17 @@
+import type { BlogPost } from '@/lib/content';
+
 import { PostCard } from './PostCard';
-import type { PostWithAttachment } from '@/lib/content';
 
 interface PostListProps {
-  posts: PostWithAttachment[];
+  posts: BlogPost[];
 }
 
 export function PostList({ posts }: PostListProps) {
   if (posts.length === 0) {
     return (
-      <div className="text-center py-20 text-text-tertiary">
-        <p className="text-lg">还没有文章</p>
-        <p className="text-sm mt-2">敬请期待</p>
+      <div className="section-frame py-20 text-center text-text-tertiary">
+        <p className="text-lg text-text-primary">还没有文章</p>
+        <p className="mt-2 text-sm">稍后再来看看，新的内容会继续补充进来。</p>
       </div>
     );
   }

@@ -1,71 +1,85 @@
-# DevBlog — 个人博客 & 付费附件下载
+# DevBlog
 
-基于 **Next.js 16 + Contentlayer + Tailwind CSS** 构建的个人博客站点，支持文章发布和付费附件下载功能。
+一个基于 `Next.js 16 + SQLite + Drizzle + NextAuth` 的个人博客项目。
 
-## 功能特性
+现在项目已经切换为纯数据库驱动：
 
-- 📝 **博客系统** — MDX 驱动的内容管理，支持代码高亮、图片、标签
-- 💰 **付费附件下载** — Stripe 境外支付 + 国内扫码支付，购买后解锁下载
-- 🔐 **管理后台** — next-auth 登录保护，文章列表与元数据管理
-- 🌙 **暗黑模式** — 跟随系统自动切换，支持手动切换
-- 📡 **SEO 优化** — sitemap.xml、RSS Feed、Open Graph 元数据
-- ⚡ **全站 SSG** — 静态生成，极速加载
+- 前台文章列表、详情、RSS、Sitemap 全部读取 SQLite
+- 后台文章新建、编辑、发布也直接写入 SQLite
+- 不再依赖 MDX / Contentlayer 作为内容源
 
-## 快速开始
+## 功能
 
-```bash
-# 安装依赖
-npm install
-
-# 本地开发
-npm run dev
-
-# 构建
-npm run build
-
-# 启动生产模式
-npm start
-```
-
-打开 [http://localhost:3000](http://localhost:3000) 查看效果。
-
-## 目录结构
-
-```
-content/blog/         # 博客文章（MDX 源文件）
-content/pages/        # 静态页面（关于等）
-public/files/         # 付费附件文件
-public/images/        # 图片资源
-components/           # React 组件
-app/                  # Next.js App Router 页面
-lib/                  # 工具函数和配置
-config/               # 站点配置
-```
-
-## 写新文章
-
-1. 在 `content/blog/` 下创建 `.mdx` 文件
-2. 添加 frontmatter（标题、日期、标签等）
-3. 如需付费下载，添加 `attachment_*` 字段
-4. 运行 `npm run build` 生成静态页面
-5. 推送到 GitHub，Vercel 自动部署
-
-## 部署
-
-连接 Vercel 后设置以下环境变量：
-
-| 变量 | 说明 |
-|:---|:---|
-| `AUTH_SECRET` | next-auth 加密密钥 |
-| `AUTH_ADMIN_USERNAME` | 管理员用户名 |
-| `AUTH_ADMIN_PASSWORD_HASH` | 管理员密码 |
-| `NEXT_PUBLIC_SITE_URL` | 站点域名 |
+- 博客首页、文章列表、文章详情
+- 文章后台管理
+- 站点设置管理
+- About 页面数据库化
+- 付费附件展示与解锁下载
+- 基础 SEO：`robots.txt`、`sitemap.xml`、`feed.xml`
 
 ## 技术栈
 
-- **框架**: Next.js 16 (App Router)
-- **内容层**: Contentlayer 2 (MDX)
-- **样式**: Tailwind CSS v3 + shadcn/ui
-- **认证**: next-auth v5 (Credentials Provider)
-- **支付**: Stripe Payment Link
-- **部署**: Vercel
+- `Next.js 16`
+- `React 19`
+- `better-sqlite3`
+- `drizzle-orm`
+- `next-auth`
+- `react-markdown`
+- `Tailwind CSS`
+
+## 本地运行
+
+```bash
+npm install
+npm run dev
+```
+
+生产构建：
+
+```bash
+npm run build
+npm start
+```
+
+## 环境变量
+
+在 `.env.local` 中至少配置：
+
+```bash
+AUTH_SECRET=your-secret
+AUTH_ADMIN_USERNAME=admin
+AUTH_ADMIN_PASSWORD_HASH=your-password-or-bcrypt-hash
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+```
+
+说明：
+
+- `AUTH_ADMIN_PASSWORD_HASH` 支持 bcrypt hash
+- 如果当前值不是 bcrypt 格式，也兼容明文比较，方便本地迁移
+
+## 数据说明
+
+- 数据库文件位置：`data/blog.db`
+- 文章正文存储在数据库中，后台使用 Markdown 编辑
+- 项目首次启动时，会自动写入默认站点设置和两篇示例文章
+
+## 目录
+
+```text
+app/                Next.js 页面与 API
+components/         组件
+config/             默认站点配置
+data/               SQLite 数据文件
+db/                 数据库 schema 与初始化
+lib/                认证、配置加载、内容查询
+public/files/       附件文件
+```
+## Deploy
+
+This project supports a deploy-branch release flow:
+
+1. Build release artifact locally: `npm run release:build`
+2. Publish artifact to GitHub deploy branch: `npm run release:publish`
+3. On the server, pull deploy branch and extract artifact with `scripts/server/deploy-release.sh`
+
+See [docs/deploy-release.md](C:/Users/Administrator/Desktop/Desktop/blog/docs/deploy-release.md) for details.

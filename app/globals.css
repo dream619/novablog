@@ -1,72 +1,72 @@
-﻿@tailwind base;
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
+    --background: 40 24% 95%;
+    --foreground: 210 18% 13%;
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
+    --card-foreground: 210 18% 13%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: #6366f1;
-    --accent-foreground: #ffffff;
+    --popover-foreground: 210 18% 13%;
+    --primary: 173 76% 28%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 35 22% 92%;
+    --secondary-foreground: 210 18% 13%;
+    --muted: 35 18% 91%;
+    --muted-foreground: 210 10% 40%;
+    --accent: #0f766e;
+    --accent-foreground: #f8fcfb;
 
-    --bg-primary: #ffffff;
-    --bg-secondary: #f8f9fa;
-    --surface: #ffffff;
-    --surface-hover: #f1f3f5;
-    --surface-border: #dee2e6;
-    --text-primary: #1a1a2e;
-    --text-secondary: #495057;
-    --text-tertiary: #868e96;
-    --accent-hover: #4f46e5;
-    --success: #22c55e;
-    --warning: #f59e0b;
-    --error: #ef4444;
-    --radius-sm: 6px;
-    --radius-md: 10px;
-    --radius-lg: 16px;
+    --bg-primary: #f5f1ea;
+    --bg-secondary: #ece6dc;
+    --surface: rgba(255, 253, 249, 0.54);
+    --surface-strong: rgba(255, 255, 255, 0.62);
+    --surface-hover: rgba(252, 249, 244, 0.84);
+    --surface-border: rgba(76, 89, 93, 0.14);
+    --text-primary: #172126;
+    --text-secondary: #48545a;
+    --text-tertiary: #78858c;
+    --accent-hover: #115e59;
+    --success: #1d8f62;
+    --warning: #b7791f;
+    --error: #c2410c;
+    --shadow-soft: 0 18px 48px rgba(26, 37, 40, 0.08);
+    --shadow-card: 0 14px 30px rgba(20, 30, 34, 0.06);
+    --radius-sm: 12px;
+    --radius-md: 22px;
+    --radius-lg: 34px;
   }
 
   .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
+    --background: 210 24% 7%;
+    --foreground: 35 30% 94%;
+    --card: 210 24% 7%;
+    --card-foreground: 35 30% 94%;
+    --popover: 210 24% 7%;
+    --popover-foreground: 35 30% 94%;
+    --primary: 172 52% 53%;
+    --primary-foreground: 210 24% 7%;
+    --secondary: 212 18% 13%;
+    --secondary-foreground: 35 30% 94%;
+    --muted: 212 18% 13%;
+    --muted-foreground: 216 12% 69%;
+    --accent: #58b6ae;
+    --accent-foreground: #071112;
 
-    --bg-primary: #0a0a0f;
-    --bg-secondary: #12121a;
-    --surface: #1a1a2e;
-    --surface-hover: #252540;
-    --surface-border: #2d2d44;
-    --text-primary: #e8e8f0;
-    --text-secondary: #a0a0b8;
-    --text-tertiary: #6c6c88;
-    --accent-hover: #6366f1;
-    --accent-foreground: #ffffff;
+    --bg-primary: #0f1518;
+    --bg-secondary: #151e23;
+    --surface: rgba(20, 29, 34, 0.52);
+    --surface-strong: rgba(18, 27, 32, 0.68);
+    --surface-hover: rgba(26, 36, 42, 0.84);
+    --surface-border: rgba(156, 176, 181, 0.16);
+    --text-primary: #edf2ef;
+    --text-secondary: #b8c3c1;
+    --text-tertiary: #8c979e;
+    --accent-hover: #79c7c0;
+    --shadow-soft: 0 22px 50px rgba(0, 0, 0, 0.28);
+    --shadow-card: 0 16px 34px rgba(0, 0, 0, 0.22);
   }
 }
 
@@ -75,7 +75,194 @@
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans), sans-serif;
+  }
+
+  body::before,
+  body::after {
+    content: '';
+    position: fixed;
+    inset: auto;
+    pointer-events: none;
+    z-index: -1;
+    border-radius: 9999px;
+    filter: blur(90px);
+    opacity: 0.8;
+  }
+
+  body::before {
+    top: 6rem;
+    right: 6rem;
+    width: 18rem;
+    height: 18rem;
+    background: rgba(15, 118, 110, 0.08);
+  }
+
+  body::after {
+    bottom: 8rem;
+    left: 5rem;
+    width: 16rem;
+    height: 16rem;
+    background: rgba(189, 156, 104, 0.08);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-serif), serif;
+    letter-spacing: -0.03em;
+  }
+
+  ::selection {
+    background: rgba(15, 118, 110, 0.14);
+  }
+}
+
+@layer components {
+  .site-shell {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .site-background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: cover;
+    opacity: 0.95;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .site-background-media {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    opacity: 0.96;
+    filter: saturate(0.98) contrast(0.98) brightness(1.02);
+  }
+
+  .site-background::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(245, 241, 234, 0.18), rgba(245, 241, 234, 0.42)),
+      radial-gradient(circle at center, rgba(255, 255, 255, 0.08), rgba(245, 241, 234, 0.02));
+  }
+
+  .dark .site-background::after {
+    background:
+      linear-gradient(to bottom, rgba(15, 21, 24, 0.24), rgba(15, 21, 24, 0.5)),
+      radial-gradient(circle at center, rgba(23, 33, 38, 0.12), rgba(15, 21, 24, 0.04));
+  }
+
+  .glass-panel {
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(20px);
+  }
+
+  .glass-card {
+    background: var(--surface-strong);
+    border: 1px solid var(--surface-border);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(18px);
+  }
+
+  .section-frame {
+    @apply rounded-[var(--radius-lg)] border px-5 py-5 md:px-8 md:py-8;
+    border-color: var(--surface-border);
+    background: rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(14px);
+  }
+
+  .editorial-kicker {
+    @apply text-[0.72rem] uppercase tracking-[0.28em];
+    color: var(--text-tertiary);
+  }
+
+  .route-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 80;
+    height: 3px;
+    width: 100%;
+    transform-origin: left center;
+    transform: scaleX(0);
+    opacity: 0;
+    background: linear-gradient(90deg, #0f766e 0%, #58b6ae 45%, #d4a55d 100%);
+    box-shadow: 0 0 20px rgba(15, 118, 110, 0.35);
+    transition:
+      transform 180ms ease-out,
+      opacity 180ms ease-out;
+  }
+
+  .route-progress--visible {
+    opacity: 1;
+  }
+
+  .route-progress-pill {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 80;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 9999px;
+    padding: 0.5rem 0.9rem;
+    background: rgba(18, 27, 32, 0.76);
+    color: #f4f8f8;
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 12px 28px rgba(7, 17, 18, 0.24);
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+    pointer-events: none;
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease;
+  }
+
+  .route-progress-pill--visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes player-expand {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes player-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
   }
 }

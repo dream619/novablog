@@ -1,0 +1,42 @@
+<svg width="1920" height="1440" viewBox="0 0 1920 1440" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="noise" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 0.05" />
+      </feComponentTransfer>
+    </filter>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1520 290) rotate(123.334) scale(610 700)">
+      <stop stop-color="#DCE9E5" stop-opacity="0.95" />
+      <stop offset="1" stop-color="#DCE9E5" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(420 1120) rotate(98.177) scale(520 620)">
+      <stop stop-color="#E8DCC9" stop-opacity="0.7" />
+      <stop offset="1" stop-color="#E8DCC9" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowC" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(226 322) rotate(73.394) scale(440 510)">
+      <stop stop-color="#F4EDE3" stop-opacity="0.82" />
+      <stop offset="1" stop-color="#F4EDE3" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1920" height="1440" fill="#F4EFE7" />
+  <rect width="1920" height="1440" fill="url(#glowA)" />
+  <rect width="1920" height="1440" fill="url(#glowB)" />
+  <rect width="1920" height="1440" fill="url(#glowC)" />
+
+  <g opacity="0.16">
+    <path d="M1211 151C1340 236 1444 365 1480 495" stroke="#BAC7C3" stroke-width="1.2" />
+    <path d="M154 978C294 900 448 846 618 826" stroke="#D0C4B3" stroke-width="1.2" />
+    <path d="M1288 953C1388 994 1481 1062 1568 1160" stroke="#D7CAB8" stroke-width="1.2" />
+  </g>
+
+  <g opacity="0.22">
+    <circle cx="1500" cy="289" r="196" fill="#E9F0EE" />
+    <circle cx="417" cy="1118" r="182" fill="#EEE2D2" />
+    <circle cx="224" cy="316" r="134" fill="#F7F2EA" />
+  </g>
+
+  <rect width="1920" height="1440" filter="url(#noise)" opacity="0.38" />
+</svg>

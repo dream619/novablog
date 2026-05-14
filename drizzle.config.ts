@@ -5,6 +5,6 @@ export default {
   out: './drizzle',
   dialect: 'sqlite',
   dbCredentials: {
-    url: process.env.TURSO_DATABASE_URL || 'file:./data/blog.db',
+    url: './data/blog.db',
   },
 } satisfies Config;
