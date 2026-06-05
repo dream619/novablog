@@ -76,6 +76,8 @@ public/files/       附件文件
 ```
 ## Deploy
 
+<img width="950" height="1296" alt="eda83d71cc10c03c2707d5af0eb70f45" src="https://github.com/user-attachments/assets/8495bef7-db8c-4bd9-9808-c5aa76203787" />
+
 This project supports a deploy-branch release flow:
 
 1. Build release artifact locally: `npm run release:build`
